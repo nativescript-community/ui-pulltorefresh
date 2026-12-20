@@ -50,6 +50,8 @@
 		* [HTML](#html)
 	* [NativeScript Vue](#nativescript-vue)
 		* [Component](#component)
+	* [NativeScript Svelte 5](#nativescript-svelte-5)
+		* [Another tag name](#another-tag-name)
 * [Properties](#properties)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
@@ -188,6 +190,55 @@ export default {
 };
 </script>
 ```
+
+### NativeScript Svelte 5
+
+For an app using `@nativescript-community/svelte-native` 5. One import registers the `<pullrefresh>` element and types its attributes and its event for svelte-check, no hand written typings needed:
+
+```ts
+// app/main.ts
+import { register } from '@nativescript-community/ui-pulltorefresh/svelte5';
+
+register();
+```
+
+```svelte
+<script lang="ts">
+  import type { PullToRefreshEventData } from '@nativescript-community/ui-pulltorefresh';
+
+  async function onRefresh(args: PullToRefreshEventData) {
+    await loadItems();
+    args.object.refreshing = false;
+  }
+</script>
+
+<pullrefresh indicatorColor="#ff0000" onrefresh={onRefresh}>
+  <collectionview {items} />
+</pullrefresh>
+```
+
+Every attribute is typed from `PullToRefreshProperties` (also exported by the plugin), and `on:refresh` / `onrefresh` get a `PullToRefreshEventData`. `register()` loads the plugin only when the tag is first used. `@nativescript-community/svelte-native` is not a dependency of the plugin: the app brings it.
+
+#### Another tag name
+
+To use the element under another name, register it yourself and add that name to the JSX elements with the exported `PullToRefreshAttributes`:
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { PullToRefreshAttributes } from '@nativescript-community/ui-pulltorefresh/svelte5';
+
+registerNativeViewElement('pullToRefresh', () => require('@nativescript-community/ui-pulltorefresh').PullToRefresh);
+
+declare global {
+  namespace svelteNative.JSX {
+    interface IntrinsicElements {
+      pullToRefresh: PullToRefreshAttributes;
+    }
+  }
+}
+```
+
+At runtime svelte-native lower-cases the registered name, so `<pullToRefresh>` and `<pulltorefresh>` are the same element. svelte-check is case sensitive: the tag in a template must be written exactly as the key of `IntrinsicElements` (`<pullToRefresh>` here) to be typed, `<pulltorefresh>` is accepted but not checked.
 
 
 [](#properties)
