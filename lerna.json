@@ -1,5 +1,5 @@
 {
-    "version": "2.5.11",
+    "version": "2.6.0",
     "$schema": "node_modules/@lerna-lite/cli/schemas/lerna-schema.json",
     "packages": [
         "packages/*"

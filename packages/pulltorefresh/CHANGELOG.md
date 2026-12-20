@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.6.0](https://github.com/nativescript-community/ui-pulltorefresh/compare/v2.5.11...v2.6.0) (2026-12-20)
+
+### Features
+
+* **svelte5:** add `register()` and type the `<pullrefresh>` element for svelte-check ([2a85b09](https://github.com/nativescript-community/ui-pulltorefresh/commit/2a85b099ce9b6dbec48bb97c4508d851a6a69f5b))
+
 ## [2.5.11](https://github.com/nativescript-community/ui-pulltorefresh/compare/v2.5.10...v2.5.11) (2026-05-22)
 
 ### Bug Fixes
