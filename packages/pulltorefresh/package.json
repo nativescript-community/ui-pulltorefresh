@@ -25,7 +25,7 @@
     "build.win": "npm run tsc-win",
     "build.all": "npm run build",
     "build.angular": "ng-packagr -p ../../src/pulltorefresh/angular/ng-package.json -c ../../src/pulltorefresh/angular/tsconfig.json && rm angular/.npmignore",
-    "clean": "rimraf ./*.d.ts ./*.js ./*.js.map"
+    "clean": "rimraf ./*.d.ts ./*.js ./*.js.map ./svelte5"
   },
   "repository": {
     "type": "git",
